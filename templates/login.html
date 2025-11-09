@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход — BetaChat</title>
+    <style>
+        body {
+            font-family: 'Consolas', monospace;
+            background: radial-gradient(circle at top left, #050505, #000);
+            color: #00ffcc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .login-container {
+            background: rgba(15, 15, 15, 0.95);
+            padding: 40px 30px;
+            border-radius: 12px;
+            width: 350px;
+            box-shadow: 0 0 20px #00ffcc33;
+            border: 1px solid #00ffcc44;
+        }
+        h2 {
+            text-align: center;
+            color: #00ffcc;
+            margin-bottom: 25px;
+        }
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            background: #0a0a0a;
+            border: 1px solid #00ffcc55;
+            color: #00ffcc;
+        }
+        input:focus {
+            outline: none;
+            border-color: #00ffcc;
+            box-shadow: 0 0 8px #00ffcc99;
+        }
+        button {
+            background: #00ffcc;
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button:hover {
+            background: #00ffaa;
+        }
+        .error {
+            color: #ff0055;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .switch {
+            text-align: center;
+            color: #888;
+        }
+        .switch a {
+            color: #00ffcc;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+<div class="login-container">
+    <h2>🜂 9С-Chat Login</h2>
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    <form method="POST">
+        <input type="text" name="username" placeholder="Имя пользователя" required>
+        <input type="password" name="password" placeholder="Пароль" required>
+        <button type="submit">ВОЙТИ</button>
+    </form>
+    <div class="switch">Нет аккаунта? <a href="{{ url_for('register') }}">Регистрация</a></div>
+</div>
+</body>
+</html>

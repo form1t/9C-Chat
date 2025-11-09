@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>BetaChat</title>
+    <style>
+        body {
+            font-family: 'Consolas', monospace;
+            background: #000;
+            color: #00ffcc;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+        header {
+            background: #0a0a0a;
+            border-bottom: 1px solid #00ffcc55;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header a {
+            color: #00ffcc;
+            text-decoration: none;
+            margin-left: 15px;
+        }
+        .chat-container {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #050505;
+        }
+        .message-block {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        .me { flex-direction: row-reverse; }
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 10px;
+            border: 1px solid #00ffcc55;
+        }
+        .message {
+            max-width: 60%;
+            padding: 10px 15px;
+            border-radius: 10px;
+            background: #0f0f0f;
+            border: 1px solid #00ffcc33;
+            color: #00ffcc;
+        }
+        .me .message {
+            background: #00ffcc22;
+            border-color: #00ffcc66;
+        }
+        .message-time {
+            font-size: 10px;
+            color: #666;
+            margin-top: 5px;
+        }
+        form {
+            display: flex;
+            background: #0a0a0a;
+            padding: 10px;
+            border-top: 1px solid #00ffcc55;
+        }
+        input {
+            flex: 1;
+            padding: 12px;
+            border-radius: 5px;
+            border: 1px solid #00ffcc55;
+            background: #000;
+            color: #00ffcc;
+        }
+        button {
+            background: #00ffcc;
+            border: none;
+            color: #000;
+            font-weight: bold;
+            padding: 12px 20px;
+            margin-left: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button:hover { background: #00ffaa; }
+    </style>
+</head>
+<body>
+<header>
+    <h2>9С-Chat🪄</h2>
+    <div>
+        <a href="{{ url_for('users') }}">Пользователи</a>
+        <a href="{{ url_for('logout') }}">Выйти</a>
+    </div>
+</header>
+
+<div class="chat-container">
+    {% for msg in messages %}
+        <div class="message-block {% if msg.username == username %}me{% else %}other{% endif %}">
+            <img class="avatar" src="{{ url_for('static', filename='avatars/' + (msg.avatar or 'default.png')) }}">
+            <div>
+                <div class="message">
+                    <strong>{{ msg.username }}</strong><br>{{ msg.text }}
+                    <div class="message-time">{{ msg.time }}</div>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+<form method="POST">
+    <input type="text" name="message" placeholder="Введите сообщение..." autocomplete="off">
+    <button type="submit">▶</button>
+</form>
+</body>
+</html>
